@@ -1,0 +1,36 @@
+abs:
+  weight: 15
+  reps: 10
+  sets: 3
+  time: 120
+  comments: ""
+back:
+  weight: 10
+  reps: 10
+  sets: 3
+  time: 120
+  comments: ""
+legs:
+  weight: 27.5
+  reps: 12
+  sets: 3
+  time: 120
+  comments: ""
+sholders:
+  weight: 6
+  reps: 10
+  sets: 3
+  time: 60
+  comments: ""
+biceps:
+  weight: 4
+  reps: 10
+  sets: 3
+  time: 60
+  comments: ""
+triceps:
+  weight: 6.25
+  reps: 10
+  sets: 3
+  time: 60
+  comments: ""

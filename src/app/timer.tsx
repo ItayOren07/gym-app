@@ -12,6 +12,7 @@ name: string}) {
   const [isRunning, setIsRunning] = useState(false);
   const almostDonePlayer = useAudioPlayer(almostDoneSound);
   const finishPlayer = useAudioPlayer(finishSound);
+  const [endTime, setEndTime] = useState<number>(0);
 
   // this is for the player to work
   useEffect(() => {
@@ -23,8 +24,8 @@ name: string}) {
     if (!isRunning) return;
 
     const interval = setInterval(() => {
-      setSecondsLeft((prev) => (prev > 0 ? prev - 1 : 0));
-    }, 1000);
+      setSecondsLeft(Math.max(0, Math.floor((endTime - Date.now())/1000)));
+    }, 50);
 
     return () => clearInterval(interval);
   }, [isRunning]);
@@ -35,26 +36,26 @@ name: string}) {
       setIsRunning(false);
       if (Platform.OS !== "web") {
         Vibration.vibrate([0, 500, 200, 500]);
+      }
+      // add sound here
         try {
             finishPlayer.seekTo(0);
             finishPlayer.play();
         } catch {
             
         }
-        // add sound here
-      }
     }
       else if (secondsLeft === 10 && isRunning) {
       if (Platform.OS !== "web") {
         Vibration.vibrate([0, 500]);
+      }
+      // add sound here
         try {
             almostDonePlayer.seekTo(0);
             almostDonePlayer.play();
         } catch {
             
         }
-        // add sound here
-      }
     }
   }, [secondsLeft, isRunning]);
 
@@ -63,8 +64,10 @@ name: string}) {
     if (!isRunning) {
         // set the remaining set to less then one
         props.setRemainingSets((sets) => Math.max(0, sets - 1));
-        // se
+        // drops one set from the sets count
         compleatedSet(props.name);
+        // sets the end time to now plus the time
+        setEndTime(Date.now() + props.time * 1000);
     }
     else {
         setSecondsLeft(props.time);

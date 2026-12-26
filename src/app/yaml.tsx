@@ -4,7 +4,7 @@ import { File, Paths } from 'expo-file-system';
 import { Platform } from 'react-native';
 
 const YAML_KEY = 'progress_yaml';
-const DEFAULT_PROGRAM_YAML = `abs:
+const DEFAULT_PROGRAM_YAML = `pecs:
   weight: 15
   reps: 10
   sets: 3
@@ -41,6 +41,12 @@ triceps:
   time: 60
   comments: ""
 `;
+  // abs:
+  // weight: .25
+  // reps: 10
+  // sets: 3
+  // time: 60
+  // comments: ""
 
 type ExerciseMap = Record<string, { reps: number, time: number, weight: number, sets: number, comments: string }>;
 
